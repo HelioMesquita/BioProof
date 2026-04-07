@@ -10,12 +10,18 @@ import UIKit
 import Vision
 
 enum LivenessStep {
-    case lookStraight   // olhar direto para a câmera
-    case turnLeft       // virar para a esquerda
-    case turnRight      // virar para a direita
-    case lookUp         // olhar para cima
-    case blink          // piscar
-    case completed      // passou em tudo
+    case lookStraight   // look straight at the camera
+                        // olhar direto para a câmera
+    case turnLeft       // turn left
+                        // virar para a esquerda
+    case turnRight      // turn right
+                        // virar para a direita
+    case lookUp         // look up
+                        // olhar para cima
+    case blink          // blink
+                        // piscar
+    case completed      // passed everything
+                        // passou em tudo
 }
 
 class LivenessViewController: BaseCameraViewController {
@@ -86,24 +92,28 @@ class LivenessViewController: BaseCameraViewController {
 
         switch currentStep {
         case .lookStraight:
+            // Wait for the face to be centered before starting
             // Espera o rosto estar centralizado antes de começar
             if abs(yaw) < 0.1 && abs(pitch) < 0.1 {
                 advanceStep()
             }
 
         case .turnLeft:
+            // negative yaw = turned left
             // yaw negativo = virou para a esquerda
             if yaw < -0.4 {
                 advanceStep()
             }
 
         case .turnRight:
+            // positive yaw = turned right
             // yaw positivo = virou para a direita
             if yaw > 0.4 {
                 advanceStep()
             }
 
         case .lookUp:
+            // positive pitch = looked up
             // pitch positivo = olhou para cima
             if pitch < -0.3 {
                 advanceStep()
@@ -113,6 +123,7 @@ class LivenessViewController: BaseCameraViewController {
             let ear = calculateEAR(points: landmarks[3].normalizedPoints)
             let isClosed = ear < 0.2
 
+            // Count only when the eye reopens (transition closed -> open)
             // Conta apenas quando o olho reabre (transição fechado → aberto)
             if leftEyeWasClosed && !isClosed {
                 blinkCount += 1
@@ -154,6 +165,7 @@ class LivenessViewController: BaseCameraViewController {
 
     private func handleLivenessCompleted() {
         debugLabel.text = "Liveness confirmed!"
+        // here you call FaceMatcher to identify who it is
         // aqui você chama o FaceMatcher para identificar quem é
         checkIdentity()
     }

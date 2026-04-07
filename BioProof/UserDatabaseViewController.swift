@@ -52,6 +52,7 @@ extension UserDatabaseViewController: UITableViewDataSource {
         FaceStore.shared.records[section].name
     }
 
+    // each section has 1 cell per landmark region
     // cada seção tem 1 célula por região de landmark
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
         let indexPath = IndexPath(row: 0, section: section)
@@ -63,6 +64,7 @@ extension UserDatabaseViewController: UITableViewDataSource {
         let record = FaceStore.shared.records[indexPath.section]
         let regionName = regionNames[indexPath.row]
 
+        // points of the corresponding region
         // pontos da região correspondente
         let points = record.landmarks[indexPath.row]
         let pointsText = points.map { "(\(String(format: "%.2f", $0.x)), \(String(format: "%.2f", $0.y)))" }.joined(separator: "  ")
@@ -81,6 +83,7 @@ extension UserDatabaseViewController: UITableViewDataSource {
 
 extension UserDatabaseViewController: UITableViewDelegate {
 
+    // clicking the header expands/collapses the section
     // clique no header expande/colapsa a seção
     func tableView(_ tableView: UITableView, viewForHeaderInSection section: Int) -> UIView? {
         let record = FaceStore.shared.records[section]
@@ -93,6 +96,7 @@ extension UserDatabaseViewController: UITableViewDelegate {
         content.secondaryText = "\(record.landmarks.flatMap { $0 }.count) points"
         header.contentConfiguration = content
 
+        // chevron
         // chevron
         let chevron = UIImageView(image: UIImage(systemName: isExpanded ? "chevron.up" : "chevron.down"))
         chevron.tintColor = .secondaryLabel
@@ -126,6 +130,7 @@ extension UserDatabaseViewController: UITableViewDelegate {
     }
 }
 
+// custom gesture to carry the section index
 // gesture customizado para carregar o índice da seção
 class HeaderTapGesture: UITapGestureRecognizer {
     var section: Int = 0

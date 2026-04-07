@@ -161,11 +161,14 @@ class BaseCameraViewController: UIViewController {
         landmarksContainerLayer.sublayers?.forEach { $0.removeFromSuperlayer() }
     }
 
+    // MARK: - Vision Callback (override in subclasses)
     // MARK: - Vision Callback (override nas subclasses)
 
+    /// Called when only one face is detected with all landmarks present
     /// Chamado quando apenas um rosto é detectado com todos os landmarks presentes
     func didDetectFace(_ face: VNFaceObservation, landmarks: [VNFaceLandmarkRegion2D], yaw: Double, pitch: Double, roll: Double) {}
 
+    /// Called when no face or more than one face is detected
     /// Chamado quando nenhum rosto ou mais de um é detectado
     func didLoseFace() {}
 
@@ -194,6 +197,7 @@ extension BaseCameraViewController: AVCaptureVideoDataOutputSampleBufferDelegate
         try? handler.perform([requestRectangle, requestLandmark])
     }
 
+    // Only FaceRectangle returns the pitch value
     // Somente FaceRectangle retorna o valor de pitch
     private func handleRectangleResult(request: VNRequest, error: Error?) {
         guard let results = request.results as? [VNFaceObservation],
@@ -234,6 +238,7 @@ extension BaseCameraViewController: AVCaptureVideoDataOutputSampleBufferDelegate
         let selectedRegions = regions.compactMap { $0 }
         currentLandmarks = selectedRegions.map { $0.normalizedPoints }
 
+        // Update overlay on the main thread
         // Atualiza overlay na main thread
         DispatchQueue.main.async { [weak self] in
             guard let self else { return }

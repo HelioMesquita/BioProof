@@ -109,8 +109,8 @@ class HomeViewController: UIViewController {
 
             logo.centerYAnchor.constraint(equalTo: self.view.centerYAnchor),
             logo.centerXAnchor.constraint(equalTo: self.view.centerXAnchor),
-            logo.widthAnchor.constraint(equalTo: view.widthAnchor, multiplier: 0.8), // 80% da largura da tela
-            logo.heightAnchor.constraint(equalTo: logo.widthAnchor, multiplier: 0.75), // Proporção 4:5
+            logo.widthAnchor.constraint(equalTo: view.widthAnchor, multiplier: 0.8),
+            logo.heightAnchor.constraint(equalTo: logo.widthAnchor, multiplier: 0.75),
 
             stackButton.centerXAnchor.constraint(equalTo: self.view.centerXAnchor),
             stackButton.topAnchor.constraint(equalTo: guide.bottomAnchor),
